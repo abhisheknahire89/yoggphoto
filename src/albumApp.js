@@ -315,6 +315,7 @@ export async function mountAlbum({ liteMode = false, siteOpenedAt = 0 } = {}) {
 
   // 5. State, Autoplay & Scoped Hero Scroll Control ([A] ScrollTrigger scrub & [B] Snap)
   let mode = 'closed';
+  let openBlend = 0; // 0 = closed cover, smoothly 0..1 during opening, 1 = open spreads
   let spreadIndex = 0;
   let displaySpreadIndex = 0;
   let userPlaying = true;
@@ -557,7 +558,7 @@ export async function mountAlbum({ liteMode = false, siteOpenedAt = 0 } = {}) {
     trackEvent('album_open', { liteMode, isMobile });
 
     const openPose = cameraPose('open');
-    goCamera(openPose, S.openingDuration, 'power2.inOut');
+    goCamera(openPose, S.openingDuration, 'sine.inOut');
 
     const state = { v: 0 };
     openingTween?.kill();
@@ -566,10 +567,12 @@ export async function mountAlbum({ liteMode = false, siteOpenedAt = 0 } = {}) {
       duration: S.openingDuration,
       ease: 'none',
       onUpdate: () => {
+        openBlend = state.v;
         book.opening(state.v);
       },
       onComplete: () => {
         canvas.style.opacity = '1';
+        openBlend = 1;
         book.overview(0);
         mode = 'open';
         displaySpreadIndex = 0;
@@ -978,12 +981,16 @@ export async function mountAlbum({ liteMode = false, siteOpenedAt = 0 } = {}) {
   window.addEventListener('resize', handleResize);
   handleResize();
   Object.assign(camState, cameraPose('closed'));
+  camera.position.set(camState.x, camState.y, camState.z);
+  camera.lookAt(camState.tx, camState.ty, camState.tz);
+  book.warmup?.(camera);
   updateUI(true);
 
   // 11. Main Render Loop (pauses completely when scrolled past hero or tab hidden)
   let lastFrameTime = 0;
   let frameCounter = 0;
   let perfCollector = null;
+  const dofFocalTmp = new THREE.Vector3();
 
   renderer.setAnimationLoop(() => {
     if (document.hidden || (!stageInView && firstFramePainted)) return;
@@ -997,17 +1004,15 @@ export async function mountAlbum({ liteMode = false, siteOpenedAt = 0 } = {}) {
       perfCollector.samples.push(now);
     }
 
-    const allowDrift = S.idleDrift && !reduceMotion && (mode === 'closed' || mode === 'open');
+    // Keep gentle organic camera breathing continuous across closed -> opening -> open so there is ZERO frame jump!
+    const allowDrift = S.idleDrift && !reduceMotion && mode !== 'photo';
     camPos.set(camState.x, camState.y, camState.z);
     camTarget.set(camState.tx, camState.ty, camState.tz);
     camera.position.copy(camPos);
 
     if (allowDrift) {
-      camera.position.x += Math.sin(elapsed * 0.24) * 0.075;
-      camera.position.y += Math.sin(elapsed * 0.19) * 0.030;
-      if (mode === 'closed') {
-        camera.position.z -= Math.min(0.42, elapsed * 0.045);
-      }
+      camera.position.x += Math.sin(elapsed * 0.24) * 0.055;
+      camera.position.y += Math.sin(elapsed * 0.19) * 0.022;
     }
 
     camera.lookAt(camTarget);
@@ -1017,11 +1022,16 @@ export async function mountAlbum({ liteMode = false, siteOpenedAt = 0 } = {}) {
 
     if (composer && !isMobile && !reduceMotion && !liteMode) {
       if (bokehPass) {
-        // Focus precisely on the embossed gold cover title when closed, and on the pop-up center when open
-        const focalPt = mode === 'closed' && book.coverTitleFocus ? book.coverTitleFocus : camTarget;
-        bokehPass.uniforms.focus.value = camera.position.distanceTo(focalPt);
-        bokehPass.uniforms.aperture.value = mode === 'closed' ? 0.00032 : 0.00018;
-        bokehPass.uniforms.maxblur.value = mode === 'closed' ? 0.0064 : 0.0044;
+        // Smoothly rack-focus Depth of Field from embossed gold cover title (openBlend=0) to open pop-up center (openBlend=1)
+        const b = mode === 'closed' ? 0 : mode === 'opening' ? openBlend : 1;
+        if (book.coverTitleFocus) {
+          dofFocalTmp.copy(book.coverTitleFocus).lerp(camTarget, b);
+        } else {
+          dofFocalTmp.copy(camTarget);
+        }
+        bokehPass.uniforms.focus.value = camera.position.distanceTo(dofFocalTmp);
+        bokehPass.uniforms.aperture.value = 0.00032 + (0.00018 - 0.00032) * b;
+        bokehPass.uniforms.maxblur.value = 0.0064 + (0.0044 - 0.0064) * b;
       }
       if (filmPass) {
         filmPass.uniforms.uTime.value = elapsed;

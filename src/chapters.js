@@ -373,6 +373,7 @@ export const EXTRA_SPREADS = [
 export function ensureExtendedAlbumConfig() {
   SETTINGS.autoOpenDelay ??= 1.5;
   SETTINGS.pageInterval ??= 1.5;
+  SETTINGS.openingDuration = 1.85;
   SETTINGS.resumeDelay = 3.0;
   SETTINGS.scrollMode = 'none';
   SETTINGS.closedHeroLine ??= 'Every celebration, <br class="hero-br" /><em>a living chapter.</em>';

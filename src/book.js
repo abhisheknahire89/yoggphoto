@@ -14,6 +14,7 @@ import {
   gutterDip,
   clamp,
   smooth,
+  smoother,
   mechanicalEaseOut
 } from './math.js';
 import {
@@ -1070,9 +1071,12 @@ export async function createBook(scene, renderer, mobile, liteMode = false) {
     const pageLGeo = makeCurvedPageGeometry(W, T, D, 'left', mobile ? 14 : 24);
     const pageRGeo = makeCurvedPageGeometry(W, T, D, 'right', mobile ? 14 : 24);
 
+    // Spine-hinged left wing so the first spread's left page & photo swing down smoothly with the front cover!
+    const leftWing = makeGroup(container, 0, 0, 0);
+
     const pageL = new THREE.Mesh(pageLGeo, [matEdgeMid, matEdgeMid, matL, matIvory, matEdgeMid, matEdgeMid]);
     pageL.receiveShadow = true;
-    container.add(pageL);
+    leftWing.add(pageL);
 
     const pageR = new THREE.Mesh(pageRGeo, [matEdgeMid, matEdgeMid, matR, matIvory, matEdgeMid, matEdgeMid]);
     pageR.receiveShadow = true;
@@ -1084,7 +1088,8 @@ export async function createBook(scene, renderer, mobile, liteMode = false) {
       const p = spreadCfg.photos[i];
       const a = photoObjs[i];
       const surfY = gutterDip(Math.abs(p.position[0]), W);
-      const holder = makeGroup(container, p.position[0], p.position[1] + surfY, p.position[2]);
+      const mountParent = p.position[0] < 0 ? leftWing : container;
+      const holder = makeGroup(mountParent, p.position[0], p.position[1] + surfY, p.position[2]);
       holder.rotation.y = p.rotation;
 
       // Soft contact shadow directly under the mounted print
@@ -1146,6 +1151,7 @@ export async function createBook(scene, renderer, mobile, liteMode = false) {
     spreads.push({
       config: spreadCfg,
       container,
+      leftWing,
       pageL,
       pageR,
       photos: photoHolders,
@@ -1224,47 +1230,71 @@ export async function createBook(scene, renderer, mobile, liteMode = false) {
    * - `0.54 -> 1.00`: Wedding pop-up spread unfolds mechanically after the cover clears the stage
    *   (zero clipping through the rotating cover!).
    */
+  function resetLeftWing(spread) {
+    if (!spread?.leftWing) return;
+    spread.leftWing.position.set(0, 0, 0);
+    spread.leftWing.rotation.set(0, 0, 0);
+  }
+
   function opening(v) {
-    // Smooth mechanical S-curve cover opening (lifts cleanly through vertical near v = 0.42,
-    // settles onto table by v = 0.82 without bounce, then pop-up finishes unfolding to v = 1.0)
-    const coverT = smooth(clamp(v / 0.82));
+    // Quintic C2-continuous S-curve cover opening (zero acceleration jerk at start or settle)
+    const coverT = smoother(clamp(v / 0.84));
     const coverAngle = Math.PI * coverT;
 
     // Rotate front cover smoothly about the real spine hinge
     lidPivot.visible = true;
     lidPivot.rotation.z = coverAngle;
     // Smoothly lower hinge Y as cover rotates from top of right stack down to table surface
-    const settleFrac = smooth(clamp((coverT - 0.42) / 0.58));
+    const settleFrac = smoother(clamp((coverT - 0.36) / 0.64));
     lidPivot.position.y = PAGE_Y * (1 - settleFrac) + COVER_H * settleFrac;
 
-    // Hide the entire rounded closed spine + ribs cleanly once cover passes vertical
-    spineGroup.visible = coverT < 0.52;
-    openSpine.visible = coverT >= 0.44;
-    gutterStrip.visible = coverT > 0.52;
+    // Smoothly flatten the rounded closed spine into the open spine cradle without a hard pop
+    const spineFlatten = smooth(clamp((coverT - 0.24) / 0.30));
+    spineGroup.visible = spineFlatten < 0.99;
+    spineGroup.scale.set(Math.max(0.04, 1 - spineFlatten * 0.92), 1, 1);
+    openSpine.visible = coverT >= 0.36;
+    gutterStrip.visible = coverT > 0.48;
 
     // Cross-fade tabletop ambient contact shadow from closed footprint to open spread footprint
-    closedTableShadow.visible = coverT < 0.68;
-    closedTableShadow.material.opacity = 0.62 * (1 - smooth(clamp((coverT - 0.25) / 0.43)));
-    openTableShadow.visible = coverT > 0.25;
-    openTableShadow.material.opacity = 0.56 * smooth(clamp((coverT - 0.25) / 0.55));
+    closedTableShadow.visible = coverT < 0.72;
+    closedTableShadow.material.opacity = 0.72 * (1 - smooth(clamp((coverT - 0.22) / 0.50)));
+    openTableShadow.visible = coverT > 0.20;
+    openTableShadow.material.opacity = 0.60 * smooth(clamp((coverT - 0.20) / 0.60));
 
-    // Left page stack reveals cleanly AFTER the cover swings past vertical (> 95°)
-    const leftReveal = smooth(clamp((coverT - 0.55) / 0.42));
-    leftStack.visible = leftReveal > 0.01;
-    leftStack.scale.y = Math.max(0.01, leftReveal);
+    // Spread 0 right page & photo sit naturally underneath the closed lid from the very beginning (zero pop!),
+    // while the left page block + left page + left photo swing smoothly down onto the table WITH the cover
+    // once the cover passes vertical (~88°, edge-on to camera)!
+    spreads.forEach((s) => {
+      s.container.visible = false;
+      resetLeftWing(s);
+    });
+
+    const first = spreads[0];
+    const coverLifted = coverT > 0.008;
+    first.container.visible = coverLifted;
+    first.pageR.visible = coverLifted;
+    first.photos[1].visible = coverLifted;
     rightStack.visible = true;
 
-    // Spread 0 visibility & synchronized pop-up unfolding (starts ONLY after cover clears stage)
-    spreads.forEach((s) => { s.container.visible = false; });
-    const first = spreads[0];
-    first.container.visible = coverT > 0.16;
-    first.pageL.visible = leftReveal > 0.65;
-    first.pageR.visible = true;
-    first.photos[0].visible = leftReveal > 0.72;
-    first.photos[1].visible = coverT > 0.22;
+    const pastVertical = coverT >= 0.485;
+    leftStack.visible = pastVertical;
+    leftStack.scale.set(1, 1, 1);
+    first.pageL.visible = pastVertical;
+    first.photos[0].visible = pastVertical;
 
-    // Unfold wedding pop-up cleanly once cover clears ~100° so nothing ever clips the cover
-    const popupProgress = mechanicalEaseOut(clamp((v - 0.48) / 0.52));
+    if (pastVertical) {
+      // Rigidly swing leftStack + first.leftWing down from vertical (-90°) to flat (0°) around (0, COVER_H, 0)
+      const thetaLeft = Math.min(0, coverAngle - Math.PI);
+      leftStack.rotation.z = thetaLeft;
+      first.leftWing.rotation.z = thetaLeft;
+      first.leftWing.position.x = -STACK_H * Math.sin(thetaLeft);
+      first.leftWing.position.y = -STACK_H * (1 - Math.cos(thetaLeft));
+    } else {
+      leftStack.rotation.z = 0;
+    }
+
+    // Unfold wedding pop-up smoothly once cover clears ~96° so nothing ever clips the swinging cover
+    const popupProgress = mechanicalEaseOut(clamp((v - 0.46) / 0.54));
     fold(0, popupProgress);
     curlMesh.visible = false;
   }
@@ -1277,17 +1307,20 @@ export async function createBook(scene, renderer, mobile, liteMode = false) {
     lidPivot.rotation.z = Math.PI;
     lidPivot.position.y = COVER_H;
     spineGroup.visible = false;
+    spineGroup.scale.set(1, 1, 1);
     openSpine.visible = true;
     gutterStrip.visible = true;
     closedTableShadow.visible = false;
     openTableShadow.visible = true;
-    openTableShadow.material.opacity = 0.56;
+    openTableShadow.material.opacity = 0.60;
 
     leftStack.visible = true;
-    leftStack.scale.y = 1;
+    leftStack.scale.set(1, 1, 1);
+    leftStack.rotation.z = 0;
     rightStack.visible = true;
 
     spreads.forEach((s, i) => {
+      resetLeftWing(s);
       const isCurrent = i === activeIndex;
       s.container.visible = isCurrent;
       s.pageL.visible = isCurrent;
@@ -1401,6 +1434,56 @@ export async function createBook(scene, renderer, mobile, liteMode = false) {
     });
   }
 
+  /**
+   * Pre-uploads all textures to VRAM and pre-compiles all PBR + shadow + alpha-cutout shader
+   * variants while the hero poster is still visible, eliminating any frame drop during opening/turning.
+   */
+  function warmup(camera) {
+    try {
+      const seenTex = new Set();
+      scene.traverse((obj) => {
+        if (!obj.material) return;
+        const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+        for (const m of mats) {
+          for (const key of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'alphaMap']) {
+            const tex = m[key];
+            if (tex && !seenTex.has(tex)) {
+              seenTex.add(tex);
+              renderer.initTexture?.(tex);
+            }
+          }
+        }
+      });
+
+      openSpine.visible = true;
+      gutterStrip.visible = true;
+      openTableShadow.visible = true;
+      leftStack.visible = true;
+      curlMesh.visible = true;
+      curlMesh.material = [
+        matEdgeMid,
+        matEdgeMid,
+        spreads[0].printedFrontR,
+        spreads[0].printedBackL,
+        matEdgeMid,
+        matEdgeMid
+      ];
+      spreads.forEach((s, idx) => {
+        s.container.visible = true;
+        s.pageL.visible = true;
+        s.pageR.visible = true;
+        s.photos.forEach((p) => { p.visible = true; });
+        fold(idx, 1);
+      });
+
+      // Render one hidden pre-warm pass (while #heroPoster still covers the stage) so ALL
+      // customDepthMaterial shadow-map shaders & pop-up cutout shaders compile upfront (zero mid-open hitch!)
+      renderer.compile(scene, camera);
+      renderer.render(scene, camera);
+    } catch {}
+    opening(0);
+  }
+
   // Initialize in closed album state
   opening(0);
 
@@ -1414,6 +1497,7 @@ export async function createBook(scene, renderer, mobile, liteMode = false) {
     transition,
     fold,
     cornerPeek,
+    warmup,
     dispose
   };
 }

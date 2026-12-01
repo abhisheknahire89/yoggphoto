@@ -342,16 +342,12 @@ function renderBusinessSections(lightbox) {
     gridEl.innerHTML = filtered
       .map((story) => {
         const frameCount = story.gallery?.length || 1;
-        const mediaHtml = story.image
-          ? `<img src="${story.image}" alt="${story.alt}" loading="lazy" decoding="async" />
-             <span class="story-badge">${frameCount} Frames · Open Chapter ↗</span>`
-          : `<div class="story-placeholder" style="--card-accent: ${story.accent}">
-               <span class="story-placeholder-tag">${story.category.toUpperCase()}</span>
-             </div>`;
+        const coverSrc = story.image || story.gallery?.[0]?.src || '/assets/portfolio/wedding-varmala.webp';
         return `
         <article class="story-card story-${story.aspect}" data-story-id="${story.id}">
           <button type="button" class="story-media story-trigger-btn" data-open-story="${story.id}" aria-label="Open ${story.title} photo story (${frameCount} frames)">
-            ${mediaHtml}
+            <img src="${coverSrc}" alt="${story.alt}" loading="lazy" decoding="async" />
+            <span class="story-badge">${frameCount} Frames · Open Chapter ↗</span>
           </button>
           <div class="story-meta">
             <div class="story-meta-top">
@@ -848,3 +844,7 @@ renderBusinessSections(lightbox);
 setupEnquiryForm();
 setupNavigationChrome();
 scheduleDeferredAlbum();
+
+if (import.meta.hot) {
+  import.meta.hot.accept(() => window.location.reload());
+}

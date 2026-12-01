@@ -11,7 +11,7 @@ export const SETTINGS = {
     pageInterval: 1.5,          // Auto page-turning interval (test values between 1.5 and 3.0 seconds)
     autoInterval: 1.5,          // Alias kept for compatibility
     resumeDelay: 3.0,           // Wait 3s after pointer/photo/arrow interaction ends before resuming autoplay
-    openingDuration: 1.4,       // Front cover opening animation
+    openingDuration: 1.85,      // Silky quintic front-cover + first-spread opening duration
     curlDuration: 0.75,         // Active page curl duration
     unfoldDuration: 0.90,       // Incoming pop-up unfolding duration
     outgoingFoldDuration: 0.50, // Outgoing pop-up collapsing duration
