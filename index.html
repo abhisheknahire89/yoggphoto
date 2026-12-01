@@ -5,12 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#1e150e" />
 
-    <!-- Primary SEO -->
-    <title>Yog Photography — Indian Wedding &amp; Family Photography | Pune, Maharashtra</title>
+    <!-- Primary SEO & Brand Icons -->
+    <title>Yog Photography — Indian Wedding Photography &amp; Films | Pune, Maharashtra</title>
     <meta
       name="description"
-      content="Warm, authentic Indian &amp; Maharashtrian wedding photography, pre-wedding storytelling, and handcrafted family albums by Yog Photography in Pune, Maharashtra."
+      content="Warm, authentic Indian &amp; Maharashtrian wedding photography, cinematic wedding films, pre-wedding storytelling, and handcrafted heirloom albums in Pune, Maharashtra."
     />
+    <link rel="canonical" id="canonicalLink" href="https://yogphotography.in/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <!-- Open Graph / WhatsApp / Instagram Sharing -->
     <meta property="og:type" content="website" />
@@ -35,17 +38,17 @@
     <meta name="twitter:image" content="/og-share.jpg" />
 
     <!-- Instant Hero Poster Preload for Fast Mobile LCP -->
-    <link rel="preload" as="image" href="/hero-poster.jpg?v=2" fetchpriority="high" />
+    <link rel="preload" as="image" href="/hero-poster.webp?v=3" type="image/webp" fetchpriority="high" />
 
-    <!-- Local Business Schema (kept in sync with src/content.js) -->
+    <!-- Local Business Schema & FAQ Schema (kept in sync with src/content.js) -->
     <script id="localBusinessSchema" type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": ["LocalBusiness", "ProfessionalService"],
         "name": "Yog Photography",
-        "description": "Warm, authentic Indian & Maharashtrian wedding photography, pre-wedding storytelling, and handcrafted family albums.",
-        "telephone": "+919822000000",
-        "priceRange": "₹₹–₹₹₹",
+        "description": "Warm, authentic Indian & Maharashtrian wedding photography, cinematic wedding films, and handcrafted heirloom albums.",
+        "telephone": "+919822048210",
+        "priceRange": "₹45,000 – ₹2,75,000",
         "image": "/og-share.jpg",
         "address": {
           "@type": "PostalAddress",
@@ -56,6 +59,7 @@
         "areaServed": ["Pune", "Mumbai", "Nashik", "Satara", "Kolhapur", "Destination Weddings"]
       }
     </script>
+    <script id="faqSchema" type="application/ld+json">{}</script>
   </head>
   <body>
     <!-- Fixed Editorial Studio Header -->
@@ -90,7 +94,7 @@
           <img
             id="heroPoster"
             class="hero-poster"
-            src="/hero-poster.jpg?v=2"
+            src="/hero-poster.webp?v=3"
             alt="Closed leather-bound Yog Photography wedding album resting on a dark walnut table"
             fetchpriority="high"
             decoding="async"
@@ -159,20 +163,23 @@
         </section>
       </div>
 
-      <!-- SECTION 2: ABOUT / STUDIO PHILOSOPHY -->
+      <!-- SECTION 2: ABOUT & MEET THE PHOTOGRAPHER -->
       <section id="about" class="band band-ivory">
-        <div class="container about-grid">
-          <div class="about-copy">
-            <p id="aboutEyebrow" class="eyebrow"></p>
-            <h2 id="aboutHeading" class="section-heading"></h2>
-            <p id="aboutLead" class="section-lead"></p>
-            <p id="aboutBody" class="section-body"></p>
+        <div class="container">
+          <div class="about-founder-grid">
+            <div class="about-copy">
+              <p id="aboutEyebrow" class="eyebrow"></p>
+              <h2 id="aboutHeading" class="section-heading"></h2>
+              <p id="aboutLead" class="section-lead"></p>
+              <p id="aboutBody" class="section-body"></p>
+              <div id="aboutStats" class="stats-inline-row"></div>
+            </div>
+            <aside id="founderCard" class="founder-card" aria-label="Meet the lead photographer"></aside>
           </div>
-          <div id="aboutStats" class="stats-stack"></div>
         </div>
       </section>
 
-      <!-- SECTION 3: SELECTED WEDDING STORIES / PORTFOLIO -->
+      <!-- SECTION 3: SELECTED WEDDING STORIES / EXPANDABLE GALLERIES -->
       <section id="stories" class="band band-parchment">
         <div class="container">
           <div class="section-header-row">
@@ -187,17 +194,29 @@
         </div>
       </section>
 
-      <!-- SECTION 4: PHOTOGRAPHY SERVICES -->
-      <section id="services" class="band band-espresso">
+      <!-- SECTION 4: WEDDING FILMS & REELS SHOWCASE -->
+      <section id="films" class="band band-espresso band-films">
         <div class="container">
-          <p id="servicesEyebrow" class="eyebrow eyebrow-gold"></p>
-          <h2 id="servicesHeading" class="section-heading heading-light"></h2>
-          <div id="servicesGrid" class="services-grid"></div>
+          <div class="films-header">
+            <p id="filmsEyebrow" class="eyebrow eyebrow-gold"></p>
+            <h2 id="filmsHeading" class="section-heading heading-light"></h2>
+            <p id="filmsIntro" class="films-intro"></p>
+          </div>
+          <div id="filmsGrid" class="films-grid"></div>
         </div>
       </section>
 
-      <!-- SECTION 5: HOW WE WORK / PROCESS -->
-      <section id="process" class="band band-ivory">
+      <!-- SECTION 5: PHOTOGRAPHY & CINEMA SERVICES -->
+      <section id="services" class="band band-ivory">
+        <div class="container">
+          <p id="servicesEyebrow" class="eyebrow"></p>
+          <h2 id="servicesHeading" class="section-heading"></h2>
+          <div id="servicesGrid" class="services-grid services-grid-light"></div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: HOW WE WORK / PROCESS -->
+      <section id="process" class="band band-parchment">
         <div class="container">
           <p id="processEyebrow" class="eyebrow"></p>
           <h2 id="processHeading" class="section-heading"></h2>
@@ -205,16 +224,43 @@
         </div>
       </section>
 
-      <!-- SECTION 6: KIND WORDS FROM FAMILIES -->
-      <section id="testimonials" class="band band-parchment">
+      <!-- SECTION 7: KIND WORDS & VERIFIED CLIENT PROOF -->
+      <section id="testimonials" class="band band-ivory">
         <div class="container">
-          <p id="testimonialsEyebrow" class="eyebrow"></p>
-          <h2 id="testimonialsHeading" class="section-heading"></h2>
+          <div class="testimonials-header">
+            <div>
+              <p id="testimonialsEyebrow" class="eyebrow"></p>
+              <h2 id="testimonialsHeading" class="section-heading"></h2>
+            </div>
+            <div id="testimonialsRatingBadge" class="google-rating-pill"></div>
+          </div>
           <div id="testimonialsGrid" class="quotes-grid"></div>
         </div>
       </section>
 
-      <!-- SECTION 7: ENQUIRY & WHATSAPP BOOKING -->
+      <!-- SECTION 8: STARTING COLLECTIONS & FREQUENTLY ASKED QUESTIONS -->
+      <section id="investment" class="band band-parchment">
+        <div class="container">
+          <div class="investment-block">
+            <p id="investmentEyebrow" class="eyebrow"></p>
+            <h2 id="investmentHeading" class="section-heading"></h2>
+            <p id="investmentNote" class="section-sub"></p>
+            <div id="investmentGrid" class="investment-grid"></div>
+          </div>
+
+          <div class="faq-block" id="faq">
+            <div class="faq-intro-col">
+              <p id="faqEyebrow" class="eyebrow"></p>
+              <h2 id="faqHeading" class="section-heading"></h2>
+              <p class="faq-helper">Have a specific ritual timeline or destination question? Message Yog directly on WhatsApp.</p>
+              <a id="faqWaBtn" class="faq-wa-link" href="#" target="_blank" rel="noopener noreferrer">Ask on WhatsApp ↗</a>
+            </div>
+            <div id="faqList" class="faq-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 9: ENQUIRY & INSTANT WHATSAPP BOOKING -->
       <section id="enquire" class="band band-espresso band-enquiry">
         <div class="container enquiry-grid">
           <div class="enquiry-info">
@@ -224,7 +270,7 @@
 
             <div class="direct-contact-card">
               <a id="enquiryWaBtn" class="wa-primary-btn" href="#" target="_blank" rel="noopener noreferrer">
-                <span>Chat on WhatsApp</span>
+                <span>Chat Directly on WhatsApp</span>
                 <span aria-hidden="true">↗</span>
               </a>
               <p id="enquiryPromise" class="promise-note"></p>
@@ -233,6 +279,10 @@
                 <div>
                   <dt>Phone</dt>
                   <dd><a id="studioPhoneLink" href="#"></a></dd>
+                </div>
+                <div>
+                  <dt>Email</dt>
+                  <dd><a id="studioEmailLink" href="#"></a></dd>
                 </div>
                 <div>
                   <dt>Instagram</dt>
@@ -247,30 +297,36 @@
           </div>
 
           <form id="enquiryForm" class="enquiry-form" novalidate>
-            <div class="field-row">
-              <label for="enqName">Your Name *</label>
-              <input id="enqName" name="name" type="text" required autocomplete="name" placeholder="e.g. Priya &amp; Siddharth" />
-            </div>
-
             <div class="field-grid-2">
+              <div class="field-row">
+                <label for="enqName">Your Name *</label>
+                <input id="enqName" name="name" type="text" required autocomplete="name" placeholder="e.g. Priya &amp; Siddharth" />
+              </div>
               <div class="field-row">
                 <label for="enqPhone">Phone / WhatsApp *</label>
                 <input id="enqPhone" name="phone" type="tel" required autocomplete="tel" placeholder="+91 98XXX XXXXX" />
               </div>
+            </div>
+
+            <div class="field-grid-2">
               <div class="field-row">
-                <label for="enqDate">Event Date(s)</label>
-                <input id="enqDate" name="eventDate" type="text" placeholder="e.g. 14–15 Dec 2026" />
+                <label for="enqEmail">Email (for quote PDF)</label>
+                <input id="enqEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" />
+              </div>
+              <div class="field-row">
+                <label for="enqDate">Event Date(s) *</label>
+                <input id="enqDate" name="eventDate" type="text" required placeholder="e.g. 14–15 Dec 2026" />
               </div>
             </div>
 
             <div class="field-grid-2">
               <div class="field-row">
-                <label for="enqEvent">Celebration Type</label>
+                <label for="enqEvent">Collection / Celebration</label>
                 <select id="enqEvent" name="eventType"></select>
               </div>
               <div class="field-row">
                 <label for="enqCity">City / Venue</label>
-                <input id="enqCity" name="city" type="text" placeholder="e.g. Pune / Nashik" />
+                <input id="enqCity" name="city" type="text" placeholder="e.g. Pune / Mulshi / Mumbai" />
               </div>
             </div>
 
@@ -280,16 +336,53 @@
                 id="enqMessage"
                 name="message"
                 rows="3"
-                placeholder="Ceremonies, approximate guest count, or anything special you’d like us to know…"
+                placeholder="Ceremonies (Haldi, Antarpat, Sangeet), approximate guest count, or anything special…"
               ></textarea>
             </div>
 
-            <button type="submit" class="submit-btn">Send Enquiry</button>
+            <button id="enqSubmitBtn" type="submit" class="submit-btn">Send Enquiry &amp; Open WhatsApp ↗</button>
+            <p class="form-privacy-note">Logs your dates immediately &amp; opens a pre-filled WhatsApp message with Yog.</p>
             <div id="enquiryStatus" class="form-status" role="status" aria-live="polite" hidden></div>
           </form>
         </div>
       </section>
     </main>
+
+    <!-- Accessible Story Gallery & Wedding Film Lightbox Dialog -->
+    <dialog id="storyLightbox" class="story-lightbox" aria-labelledby="lightboxTitle">
+      <div class="lightbox-shell">
+        <header class="lightbox-top">
+          <div>
+            <span id="lightboxTag" class="lightbox-tag"></span>
+            <h3 id="lightboxTitle" class="lightbox-title"></h3>
+            <p id="lightboxSub" class="lightbox-sub"></p>
+          </div>
+          <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Close gallery">×</button>
+        </header>
+
+        <div class="lightbox-stage">
+          <button id="lightboxPrev" class="lightbox-nav lightbox-prev" type="button" aria-label="Previous frame">←</button>
+          <figure class="lightbox-figure" id="lightboxFigure">
+            <div id="lightboxMediaWrap" class="lightbox-media-wrap">
+              <img id="lightboxImg" src="" alt="" decoding="async" />
+            </div>
+            <figcaption class="lightbox-caption-bar">
+              <div>
+                <strong id="lightboxFrameTitle"></strong>
+                <span id="lightboxFrameCaption"></span>
+              </div>
+              <span id="lightboxCounter" class="lightbox-counter"></span>
+            </figcaption>
+          </figure>
+          <button id="lightboxNext" class="lightbox-nav lightbox-next" type="button" aria-label="Next frame">→</button>
+        </div>
+
+        <div class="lightbox-footer">
+          <div id="lightboxThumbs" class="lightbox-thumbs" role="listbox" aria-label="Story frames"></div>
+          <a id="lightboxEnquireBtn" class="lightbox-cta" href="#enquire">Check dates for a celebration like this →</a>
+        </div>
+      </div>
+    </dialog>
 
     <!-- Studio Footer -->
     <footer class="site-footer">
@@ -301,7 +394,8 @@
         <div class="footer-links">
           <a href="#heroSection">The Album</a>
           <a href="#stories">Stories</a>
-          <a href="#services">Services</a>
+          <a href="#films">Films</a>
+          <a href="#investment">Pricing &amp; FAQ</a>
           <a id="footerWaLink" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
         </div>
         <p id="footerYear" class="footer-copy"></p>

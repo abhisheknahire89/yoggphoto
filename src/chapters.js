@@ -31,12 +31,12 @@ function layer(id, type, size, hinge, fold, startDelay, extra = {}) {
 }
 
 export const EXTRA_ASSETS = {
-  blessingsLeft: '/assets/blessings-left.jpg',
-  blessingsRight: '/assets/blessings-right.jpg',
-  sangeetLeft: '/assets/sangeet-left.jpg',
-  sangeetRight: '/assets/sangeet-right.jpg',
-  receptionLeft: '/assets/reception-left.jpg',
-  receptionRight: '/assets/reception-right.jpg'
+  blessingsLeft: '/assets/blessings-left.webp',
+  blessingsRight: '/assets/blessings-right.webp',
+  sangeetLeft: '/assets/sangeet-left.webp',
+  sangeetRight: '/assets/sangeet-right.webp',
+  receptionLeft: '/assets/reception-left.webp',
+  receptionRight: '/assets/reception-right.webp'
 };
 
 export const EXTRA_SPREADS = [

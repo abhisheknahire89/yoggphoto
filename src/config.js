@@ -59,48 +59,48 @@ export const SETTINGS = {
  * If a file is missing (or set to `''`), its procedural fallback renders seamlessly.
  */
 export const ASSETS = {
-    // Wedding spread cutouts (transparent PNGs in public/cutouts/)
-    couple: '/cutouts/bride-groom.png',
-    familyBack: '/cutouts/family-back-row.png',
-    familyMidLeft: '/cutouts/family-middle-left.png',
-    familyMidRight: '/cutouts/family-middle-right.png',
-    familyFrontLeft: '/cutouts/family-front-left.png',
-    familyFrontRight: '/cutouts/family-front-right.png',
+    // Wedding spread cutouts (optimized alpha WebP in public/cutouts/)
+    couple: '/cutouts/bride-groom.webp',
+    familyBack: '/cutouts/family-back-row.webp',
+    familyMidLeft: '/cutouts/family-middle-left.webp',
+    familyMidRight: '/cutouts/family-middle-right.webp',
+    familyFrontLeft: '/cutouts/family-front-left.webp',
+    familyFrontRight: '/cutouts/family-front-right.webp',
 
-    // Wedding printed flat photographs (JPG in public/assets/)
-    weddingLeft: '/assets/wedding-photo-left.jpg',
-    weddingRight: '/assets/wedding-photo-right.jpg',
+    // Wedding printed flat photographs (optimized WebP in public/assets/)
+    weddingLeft: '/assets/wedding-photo-left.webp',
+    weddingRight: '/assets/wedding-photo-right.webp',
 
-    // Environment & tactile PBR materials (Poly Haven CC0 2K desktop / 1K mobile in public/assets/pbr/)
-    room: '/assets/pbr/wooden_lounge_bg.jpg',
+    // Environment & tactile PBR materials (Poly Haven CC0 2K desktop / 1K mobile WebP in public/assets/pbr/)
+    room: '/assets/pbr/wooden_lounge_bg.webp',
     hdri: '/assets/pbr/wooden_lounge_1k.hdr',
-    leatherDiff: '/assets/pbr/leather_diff_2k.jpg',
-    leatherNor: '/assets/pbr/leather_nor_2k.jpg',
-    leatherRough: '/assets/pbr/leather_rough_2k.jpg',
-    leatherDiffMobile: '/assets/pbr/leather_diff_1k.jpg',
-    leatherNorMobile: '/assets/pbr/leather_nor_1k.jpg',
-    leatherRoughMobile: '/assets/pbr/leather_rough_1k.jpg',
-    wood: '/assets/pbr/walnut_diff_2k.jpg',
-    woodNor: '/assets/pbr/walnut_nor_2k.jpg',
-    woodRough: '/assets/pbr/walnut_rough_2k.jpg',
-    woodMobile: '/assets/pbr/walnut_diff_1k.jpg',
-    woodNorMobile: '/assets/pbr/walnut_nor_1k.jpg',
-    woodRoughMobile: '/assets/pbr/walnut_rough_1k.jpg',
-    paper: '',           // /assets/paper-albedo.jpg
-    paperNormal: '',     // /assets/paper-normal.png
+    leatherDiff: '/assets/pbr/leather_diff_2k.webp',
+    leatherNor: '/assets/pbr/leather_nor_2k.webp',
+    leatherRough: '/assets/pbr/leather_rough_2k.webp',
+    leatherDiffMobile: '/assets/pbr/leather_diff_1k.webp',
+    leatherNorMobile: '/assets/pbr/leather_nor_1k.webp',
+    leatherRoughMobile: '/assets/pbr/leather_rough_1k.webp',
+    wood: '/assets/pbr/walnut_diff_2k.webp',
+    woodNor: '/assets/pbr/walnut_nor_2k.webp',
+    woodRough: '/assets/pbr/walnut_rough_2k.webp',
+    woodMobile: '/assets/pbr/walnut_diff_1k.webp',
+    woodNorMobile: '/assets/pbr/walnut_nor_1k.webp',
+    woodRoughMobile: '/assets/pbr/walnut_rough_1k.webp',
+    paper: '',           // /assets/paper-albedo.webp
+    paperNormal: '',     // /assets/paper-normal.webp
 
     // Pre-wedding spread cutout & photos (Chapter 02)
-    gardenCouple: '/cutouts/prewedding-couple.png',
-    preweddingLeft: '/assets/garden-left.jpg',
-    preweddingRight: '/assets/garden-right.jpg',
+    gardenCouple: '/cutouts/prewedding-couple.webp',
+    preweddingLeft: '/assets/garden-left.webp',
+    preweddingRight: '/assets/garden-right.webp',
 
-    // Chapters 03–05 flat printed photographs (JPG in public/assets/)
-    blessingsLeft: '/assets/blessings-left.jpg',
-    blessingsRight: '/assets/blessings-right.jpg',
-    sangeetLeft: '/assets/sangeet-left.jpg',
-    sangeetRight: '/assets/sangeet-right.jpg',
-    receptionLeft: '/assets/reception-left.jpg',
-    receptionRight: '/assets/reception-right.jpg',
+    // Chapters 03–05 flat printed photographs (WebP in public/assets/)
+    blessingsLeft: '/assets/blessings-left.webp',
+    blessingsRight: '/assets/blessings-right.webp',
+    sangeetLeft: '/assets/sangeet-left.webp',
+    sangeetRight: '/assets/sangeet-right.webp',
+    receptionLeft: '/assets/reception-left.webp',
+    receptionRight: '/assets/reception-right.webp',
 
     // Background music & optional paper foley hooks (lazy-loaded on first user interaction)
     music: '/audio/shehnai.mp3',
