@@ -15,10 +15,10 @@ export const STUDIO = {
   region: 'Maharashtra',
   country: 'India',
   serviceAreas: ['Pune', 'Mumbai', 'Nashik', 'Satara', 'Kolhapur', 'Destination Weddings'],
-  // Update your live studio phone & WhatsApp number below before publishing:
-  phoneDisplay: '+91 98220 48210',
-  phoneHref: '+919822048210',
-  whatsappNumber: '919822048210', // Country code + digits only (no + or spaces)
+  // Business owner phone & WhatsApp number:
+  phoneDisplay: '+91 94215 25005',
+  phoneHref: '+919421525005',
+  whatsappNumber: '919421525005', // Country code + digits only (no + or spaces)
   whatsappDefaultMessage:
     'Hello Yog Photography, we would love to check wedding photography & film availability for our dates.',
   email: 'hello@yogphotography.in',
