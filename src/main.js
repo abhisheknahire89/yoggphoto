@@ -19,7 +19,6 @@ import {
   SERVICES,
   PROCESS,
   TESTIMONIALS,
-  INVESTMENT,
   FAQ,
   ENQUIRY
 } from './content.js';
@@ -538,39 +537,7 @@ function renderBusinessSections(lightbox) {
     })
     .join('');
 
-  // Section 8: Starting Collections & FAQ Accordion
-  if ($('investmentGrid') && INVESTMENT) {
-    $('investmentEyebrow').textContent = INVESTMENT.eyebrow;
-    $('investmentHeading').textContent = INVESTMENT.heading;
-    $('investmentNote').textContent = INVESTMENT.note;
-    $('investmentGrid').innerHTML = INVESTMENT.tiers
-      .map(
-        (tier) => `
-        <article class="tier-card${tier.featured ? ' is-featured' : ''}">
-          <span class="tier-tag">${tier.tag}</span>
-          <h3 class="tier-title">${tier.title}</h3>
-          <p class="tier-price">${tier.price}</p>
-          <p class="tier-detail">${tier.detail}</p>
-          <ul class="tier-list">
-            ${tier.includes.map((inc) => `<li>${inc}</li>`).join('')}
-          </ul>
-          <a href="#enquire" class="tier-cta" data-tier-select="${tier.title} (${tier.price})">Request custom quote →</a>
-        </article>`
-      )
-      .join('');
-
-    $('investmentGrid').querySelectorAll('[data-tier-select]').forEach((link) => {
-      link.addEventListener('click', () => {
-        const tierLabel = link.getAttribute('data-tier-select');
-        trackEvent('collection_select', { tier: tierLabel });
-        const msg = $('enqMessage');
-        if (msg && !msg.value.trim()) {
-          msg.value = `Interested in ${tierLabel}. Please share availability and full deliverables.`;
-        }
-      });
-    });
-  }
-
+  // Section 8: FAQ Accordion
   if ($('faqList') && FAQ) {
     $('faqEyebrow').textContent = FAQ.eyebrow;
     $('faqHeading').textContent = FAQ.heading;

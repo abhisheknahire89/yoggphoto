@@ -26,7 +26,7 @@ export const STUDIO = {
   instagramUrl: 'https://instagram.com/yog.photography',
   googleReviewsLabel: '4.9 ★ · 85+ Google Reviews',
   siteUrl: 'https://yogphotography.in',
-  priceRange: '₹45,000 – ₹2,75,000'
+  priceRange: '₹₹–₹₹₹'
 };
 
 export const SEO = {
@@ -50,7 +50,7 @@ export const NAV_LINKS = [
   { label: 'Stories', href: '#stories' },
   { label: 'Films', href: '#films' },
   { label: 'Services', href: '#services' },
-  { label: 'Pricing & FAQ', href: '#investment' },
+  { label: 'FAQ', href: '#faq' },
   { label: 'About', href: '#about' }
 ];
 
@@ -413,36 +413,6 @@ export const TESTIMONIALS = {
   ]
 };
 
-export const INVESTMENT = {
-  eyebrow: 'TRANSPARENT STARTING COLLECTIONS',
-  heading: 'Clear starting points, tailored to your ceremonies.',
-  note: 'Every family celebration has its own rhythm. We customise team size and deliverables around your exact guest count and events — with zero hidden add-ons.',
-  tiers: [
-    {
-      tag: 'INTIMATE & PRE-WEDDING',
-      title: 'Single-Session Stories',
-      price: 'From ₹45,000',
-      detail: 'Ideal for Pre-Wedding stories, Sakshagandha / Engagement, or Naming Ceremonies (4–6 hrs).',
-      includes: ['Lead photographer + assistant', '75–120 colour-graded high-res photos', '48-hour preview set for family sharing']
-    },
-    {
-      tag: 'MOST POPULAR · PHOTO + FILM',
-      title: 'Single-Day Wedding Collection',
-      price: 'From ₹1,25,000',
-      detail: 'Complete candid + traditional photo & cinematography from morning vidhi through reception.',
-      includes: ['4-member Photo + 4K Cinema team', '400+ edited frames + 4-min wedding film + reel', 'Handcrafted 35-spread lay-flat heirloom album'],
-      featured: true
-    },
-    {
-      tag: 'MULTI-DAY CELEBRATION',
-      title: '2–3 Day Signature Wedding',
-      price: 'From ₹2,10,000',
-      detail: 'End-to-end storytelling across Mehendi, Haldi, Sangeet, Wedding, and Reception anywhere in India.',
-      includes: ['5–6 specialist artists led personally by Yog', '750+ frames + signature teaser + full documentary edit', 'Leather/linen master album + 2 parents’ keepsake copies']
-    }
-  ]
-};
-
 export const FAQ = {
   eyebrow: 'COMMON QUESTIONS',
   heading: 'Everything families ask before booking.',
@@ -461,15 +431,15 @@ export const FAQ = {
     },
     {
       q: 'Do you travel outside Pune to Mumbai, Nashik, Kolhapur, Konkan, or destination venues?',
-      a: 'Yes, over half of our weddings take place outside Pune — across Mumbai, Mulshi, Nashik, Satara, Kolhapur, Goa, Udaipur, and ancestral hometowns. Outstation travel and stay are billed simply at actuals with complete transparency.'
+      a: 'Yes, over half of our weddings take place outside Pune — across Mumbai, Mulshi, Nashik, Satara, Kolhapur, Goa, Udaipur, and ancestral hometowns.'
     },
     {
       q: 'Can we choose which photographs go into our printed wedding album?',
       a: 'Absolutely. Once your online gallery is ready, you can favourite the moments and family portraits dearest to you. We design a clean, narrative spread-by-spread digital proof for your review and unlimited text/photo tweaks before sending the book to bindery.'
     },
     {
-      q: 'How do we reserve our dates and what is the payment schedule?',
-      a: 'Dates are confirmed with a signed booking agreement and a 35% retainer. Follow-up milestones are split comfortably: 45% during the wedding week and the remaining 20% upon final gallery and film preview.'
+      q: 'How do we reserve our dates with Yog Photography?',
+      a: 'Simply share your celebration dates, venues, and events via WhatsApp or the enquiry form below. We put together a tailored coverage proposal around your exact ceremonies and confirm your dates with a signed booking agreement.'
     }
   ]
 };
