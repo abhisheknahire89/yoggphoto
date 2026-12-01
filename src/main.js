@@ -198,11 +198,19 @@ function createLightboxController() {
       nextBtn.hidden = false;
       activeFrames = frames || [];
       frameIndex = 0;
+      // Preload all frames in this story/film immediately so stepping is instant
+      for (const f of activeFrames) {
+        if (f?.src) {
+          const pre = new Image();
+          pre.decoding = 'async';
+          pre.src = f.src;
+        }
+      }
       thumbsEl.innerHTML = activeFrames
         .map(
           (f, i) => `
           <button type="button" class="lightbox-thumb${i === 0 ? ' is-active' : ''}" role="option" aria-selected="${i === 0}" data-idx="${i}" aria-label="View frame ${i + 1}: ${f.title || title}">
-            <img src="${f.src}" alt="" loading="lazy" decoding="async" />
+            <img src="${f.src}" alt="" decoding="async" />
           </button>`
         )
         .join('');

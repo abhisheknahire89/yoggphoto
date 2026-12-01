@@ -1022,45 +1022,51 @@ export async function createBook(scene, renderer, mobile, liteMode = false) {
     return { data, hingeGroup, childMount, update };
   }
 
-  // 5. Build All Configured Spreads (Chapters 01–05, with GPU cutout texture memoization)
+  // 5. Build All Configured Spreads (Chapters 01–05, pre-fetching all spread assets in parallel)
   const spreads = [];
   const hits = [];
   const cutoutMemo = new Map();
 
-  for (const spreadCfg of SPREADS) {
-    const container = makeGroup(root, 0, PAGE_Y, 0);
+  const spreadAssetsList = await Promise.all(
+    SPREADS.map(async (spreadCfg) => {
+      const photoObjs = await Promise.all(
+        spreadCfg.photos.map((p) => photoAsset(p.asset, p.label, spreadCfg.color, renderer))
+      );
+      const cutoutAssets = {};
+      await Promise.all(
+        spreadCfg.layers
+          .filter((l) => l.type === 'card')
+          .map(async (l) => {
+            const targetH = l.height || l.size[1];
+            const memoKey = `${l.asset}|${targetH}|${l.maxWidth || ''}|${liteMode}`;
+            if (!cutoutMemo.has(memoKey)) {
+              cutoutMemo.set(
+                memoKey,
+                cutAsset(
+                  l.asset,
+                  l.label,
+                  l.color,
+                  l.size[0] / l.size[1],
+                  renderer,
+                  l.figureCount || 1,
+                  l.posture || 'standing',
+                  targetH,
+                  l.maxWidth || null,
+                  liteMode
+                )
+              );
+            }
+            cutoutAssets[l.id] = await cutoutMemo.get(memoKey);
+          })
+      );
+      return { photoObjs, cutoutAssets };
+    })
+  );
 
-    // Load flat printed photos and transparent PNG cutouts (with labelled fallbacks)
-    const photoObjs = await Promise.all(
-      spreadCfg.photos.map((p) => photoAsset(p.asset, p.label, spreadCfg.color, renderer))
-    );
-    const cutoutAssets = {};
-    await Promise.all(
-      spreadCfg.layers
-        .filter((l) => l.type === 'card')
-        .map(async (l) => {
-          const targetH = l.height || l.size[1];
-          const memoKey = `${l.asset}|${targetH}|${l.maxWidth || ''}|${liteMode}`;
-          if (!cutoutMemo.has(memoKey)) {
-            cutoutMemo.set(
-              memoKey,
-              cutAsset(
-                l.asset,
-                l.label,
-                l.color,
-                l.size[0] / l.size[1],
-                renderer,
-                l.figureCount || 1,
-                l.posture || 'standing',
-                targetH,
-                l.maxWidth || null,
-                liteMode
-              )
-            );
-          }
-          cutoutAssets[l.id] = await cutoutMemo.get(memoKey);
-        })
-    );
+  for (let sIdx = 0; sIdx < SPREADS.length; sIdx++) {
+    const spreadCfg = SPREADS[sIdx];
+    const { photoObjs, cutoutAssets } = spreadAssetsList[sIdx];
+    const container = makeGroup(root, 0, PAGE_Y, 0);
 
     // Curved bound left & right active pages
     const artL = pageArtwork(procPaper.canvas, spreadCfg, 'left', renderer);
