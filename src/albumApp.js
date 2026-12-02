@@ -113,7 +113,7 @@ export async function mountAlbum({ liteMode = false, siteOpenedAt = 0 } = {}) {
   }
 
   const targetDpr = () =>
-    Math.min(devicePixelRatio || 1, liteMode ? 1.0 : isMobile ? S.mobileDpr : S.maxDpr);
+    Math.min(devicePixelRatio || 1, liteMode ? 1.5 : isMobile ? S.mobileDpr : S.maxDpr);
 
   renderer.setPixelRatio(targetDpr());
   renderer.shadowMap.enabled = true;
@@ -281,20 +281,21 @@ export async function mountAlbum({ liteMode = false, siteOpenedAt = 0 } = {}) {
       };
     }
 
-    const targetFill = aspect < 0.85 ? 0.90 : aspect < 1.25 ? 0.86 : 0.84;
+    const isPortrait = aspect < 0.85;
+    const targetFill = isPortrait ? 1.28 : aspect < 1.25 ? 0.86 : 0.84;
     const reqDistW = (7.68 / (2 * tanHalfH)) / targetFill;
     const reqDistH = (3.85 / (2 * tanHalfV)) / 0.86;
-    const dist = Math.max(8.45, reqDistW, reqDistH);
+    const dist = isPortrait ? Math.max(9.6, Math.min(13.2, reqDistW)) : Math.max(8.45, reqDistW, reqDistH);
 
-    const elevAngle = aspect < 0.85 ? THREE.MathUtils.degToRad(24.5) : THREE.MathUtils.degToRad(22.0);
+    const elevAngle = isPortrait ? THREE.MathUtils.degToRad(27.5) : THREE.MathUtils.degToRad(22.0);
     const horiz = dist * Math.cos(elevAngle);
-    const yaw = aspect < 0.85 ? 0.05 : 0.11;
+    const yaw = isPortrait ? 0.04 : 0.11;
     return {
       x: horiz * Math.sin(yaw),
       y: 0.36 + dist * Math.sin(elevAngle),
       z: horiz * Math.cos(yaw),
       tx: 0.0,
-      ty: aspect < 0.85 ? 0.88 : 1.00,
+      ty: isPortrait ? 0.82 : 1.00,
       tz: -0.02
     };
   }

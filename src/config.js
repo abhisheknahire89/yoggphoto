@@ -43,7 +43,7 @@ export const SETTINGS = {
     mobileSegments: 28,
     mobileDepthSegments: 5,
     maxDpr: 2.0,
-    mobileDpr: 1.35,
+    mobileDpr: 2.0,
     shadowSize: 2048,
     mobileShadowSize: 1024,
     idleDrift: true,
