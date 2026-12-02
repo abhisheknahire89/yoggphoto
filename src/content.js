@@ -30,12 +30,12 @@ export const STUDIO = {
 };
 
 export const SEO = {
-  title: 'Yog Photography — Indian Wedding Photography & Films | Pune, Maharashtra',
+  title: 'Yog Photography | Indian Wedding Photography & Films | Pune, Maharashtra',
   description:
     'Warm, authentic Indian & Maharashtrian wedding photography, cinematic wedding films, pre-wedding storytelling, and handcrafted heirloom albums in Pune, Maharashtra.',
   canonicalUrl: 'https://yogphotography.in/',
   ogImage: '/og-share.jpg',
-  ogImageAlt: 'Yog Photography — Interactive 3D Indian wedding album and storytelling studio',
+  ogImageAlt: 'Yog Photography · Interactive 3D Indian wedding album and storytelling studio',
   posterImage: '/hero-poster.webp?v=3',
   posterAlt: 'Closed leather-bound Yog Photography wedding album resting on a dark walnut table'
 };
@@ -58,7 +58,7 @@ export const ABOUT = {
   eyebrow: 'OUR PHILOSOPHY · शुभमंगल',
   heading: 'Photographs meant to be held, passed down, and felt decades later.',
   lead:
-    'At Yog Photography, we document Maharashtrian and Indian family celebrations with warmth, restraint, and genuine emotion — never stiff poses, never artificial trends.',
+    'At Yog Photography, we document Maharashtrian and Indian family celebrations with warmth, restraint, and genuine emotion, never stiff poses, never artificial trends.',
   body:
     'From the quiet blessing of a grandparent during the Antarpat to the laughter of cousins drenched in Haldi, we focus on real moments and print them with archival craft so your wedding feels like a living chapter in your family’s book.',
   founder: {
@@ -67,7 +67,7 @@ export const ABOUT = {
     photo: '/assets/portfolio/founder-yog.webp',
     alt: 'Portrait of Yog, founder and lead wedding photographer at Yog Photography, holding his camera in a sunlit Pune wada courtyard',
     quote:
-      '“When we step into your home on a wedding morning, we aren’t looking for a stage — we’re watching how your grandfather adjusts his pheta, and how your mother holds back happy tears behind the Antarpat.”',
+      '“When we step into your home on a wedding morning, we aren’t looking for a stage. We’re watching how your grandfather adjusts his pheta, and how your mother holds back happy tears behind the Antarpat.”',
     experienceNote: 'Personally leads every wedding alongside a close-knit team of documentary photographers & filmmakers.'
   },
   highlights: [
@@ -95,7 +95,7 @@ export const PORTFOLIO = {
       accent: '#9e432b',
       aspect: 'wide',
       summary:
-        'An intimate morning lagna at an ancestral courtyard in Pune — pearl mundavalya, sacred chants during Mangalashtak, and three generations showering rose petals.',
+        'An intimate morning lagna at an ancestral courtyard in Pune with pearl mundavalya, sacred chants during Mangalashtak, and three generations showering rose petals.',
       gallery: [
         {
           src: '/assets/portfolio/wedding-varmala.webp',
@@ -135,7 +135,7 @@ export const PORTFOLIO = {
       accent: '#5a6845',
       aspect: 'portrait',
       summary:
-        'An unhurried late-afternoon walk from golden sunlight into warm string-lit dusk — no dramatic props, just conversation and easy laughter.',
+        'An unhurried late-afternoon walk from golden sunlight into warm string-lit dusk, with no dramatic props, just conversation and easy laughter.',
       gallery: [
         {
           src: '/assets/portfolio/prewedding-golden.webp',
@@ -200,7 +200,7 @@ export const PORTFOLIO = {
       accent: '#7c5540',
       aspect: 'wide',
       summary:
-        'Grandparents, parents, and grandchildren gathered in their 90-year-old Pune wada — photographed patiently so every generation has a portrait to treasure.',
+        'Grandparents, parents, and grandchildren gathered in their 90-year-old Pune wada, photographed patiently so every generation has a portrait to treasure.',
       gallery: [
         {
           src: '/assets/portfolio/family-three-gen.webp',
@@ -231,11 +231,11 @@ export const FILMS = {
   eyebrow: 'WEDDING FILMS & REELS · चलचित्र',
   heading: 'Moving stories with real vows, ambient laughter, and timeless pacing.',
   intro:
-    'Alongside still photography, our in-house cinema team crafts 4K wedding films and vertical reels — blending live mantras, speeches, and natural family moments without loud, over-edited tropes.',
+    'Alongside still photography, our in-house cinema team crafts 4K wedding films and vertical reels, blending live mantras, speeches, and natural family moments without loud, over-edited tropes.',
   items: [
     {
       id: 'film-sneha-rohan',
-      title: 'Sneha & Rohan — “Saptapadi at Dawn”',
+      title: 'Sneha & Rohan: “Saptapadi at Dawn”',
       location: 'Pune · 4K Signature Wedding Film',
       duration: '04:18',
       format: '16:9 Cinema Film',
@@ -245,25 +245,25 @@ export const FILMS = {
       scenes: [
         {
           src: '/assets/portfolio/wedding-antarpat.webp',
-          caption: '00:34 — “The courtyard woke at 5:30 AM to the sound of Shehnai and fresh mogra…”'
+          caption: '00:34 · “The courtyard woke at 5:30 AM to the sound of Shehnai and fresh mogra…”'
         },
         {
           src: '/assets/portfolio/wedding-varmala.webp',
-          caption: '01:52 — Laughter erupts as friends lift the groom during the Varmala exchange.'
+          caption: '01:52 · Laughter erupts as friends lift the groom during the Varmala exchange.'
         },
         {
           src: '/assets/portfolio/wedding-mangalashtak.webp',
-          caption: '03:10 — Shower of akshata and rose petals across three generations.'
+          caption: '03:10 · Shower of akshata and rose petals across three generations.'
         },
         {
           src: '/assets/portfolio/wedding-couple.webp',
-          caption: '04:02 — Quiet golden-hour walk as husband and wife.'
+          caption: '04:02 · Quiet golden-hour walk as husband and wife.'
         }
       ]
     },
     {
       id: 'film-haldi-reel',
-      title: 'Meera & Siddharth — “Yellow & Marigold”',
+      title: 'Meera & Siddharth: “Yellow & Marigold”',
       location: 'Nashik · Instagram Story Reel',
       duration: '00:54',
       format: 'Vertical Reel Cut',
@@ -273,21 +273,21 @@ export const FILMS = {
       scenes: [
         {
           src: '/assets/portfolio/haldi-celebration.webp',
-          caption: '00:08 — Brass urlis,folk dhol beats, and the first handful of turmeric.'
+          caption: '00:08 · Brass urlis, folk dhol beats, and the first handful of turmeric.'
         },
         {
           src: '/assets/portfolio/family-children.webp',
-          caption: '00:26 — Cousins leading the marigold petal shower.'
+          caption: '00:26 · Cousins leading the marigold petal shower.'
         },
         {
           src: '/assets/sangeet-left.webp',
-          caption: '00:44 — Transition from sunlit yellow into sparkling Sangeet night.'
+          caption: '00:44 · Transition from sunlit yellow into sparkling Sangeet night.'
         }
       ]
     },
     {
       id: 'film-mulshi-teaser',
-      title: 'Aditi & Pranav — “Before the Mandap”',
+      title: 'Aditi & Pranav: “Before the Mandap”',
       location: 'Mulshi · Save-the-Date Teaser',
       duration: '01:36',
       format: 'Cinema Teaser',
@@ -297,15 +297,15 @@ export const FILMS = {
       scenes: [
         {
           src: '/assets/portfolio/prewedding-golden.webp',
-          caption: '00:18 — Golden hour footsteps along the quiet garden trail.'
+          caption: '00:18 · Golden hour footsteps along the quiet garden trail.'
         },
         {
           src: '/assets/portfolio/prewedding-dusk.webp',
-          caption: '00:58 — String lights flickering on at dusk.'
+          caption: '00:58 · String lights flickering on at dusk.'
         },
         {
           src: '/assets/portfolio/prewedding-portrait.webp',
-          caption: '01:24 — Save the Date · 14 December.'
+          caption: '01:24 · Save the Date · 14 December.'
         }
       ]
     }
@@ -321,7 +321,7 @@ export const SERVICES = {
       title: 'Documentary Wedding Photography',
       marathi: 'लग्न सोहळा छायाचित्रण',
       description:
-        'Full-day candid and traditional coverage across Sakshagandha, Haldi, Seemant Pujan, Antarpat, and Reception — capturing both intimate rituals and poised family portraits.',
+        'Full-day candid and traditional coverage across Sakshagandha, Haldi, Seemant Pujan, Antarpat, and Reception, capturing both intimate rituals and poised family portraits.',
       deliverables: '48-hr preview highlights · Colour-graded high-res gallery · Zero watermarks'
     },
     {
@@ -329,7 +329,7 @@ export const SERVICES = {
       title: 'Cinematic Wedding Films & Reels',
       marathi: 'लग्न चलचित्र व रील्स',
       description:
-        '4K storytelling films cut to real vows, family toasts, and classical Indian instrumentation — paired with fast-turnaround vertical reels ready for Instagram and WhatsApp.',
+        '4K storytelling films cut to real vows, family toasts, and classical Indian instrumentation, paired with fast-turnaround vertical reels ready for Instagram and WhatsApp.',
       deliverables: '3–5 min signature teaser · 25–40 min full ceremony edit · 2–3 vertical reels'
     },
     {
@@ -337,7 +337,7 @@ export const SERVICES = {
       title: 'Pre-Wedding & Family Milestones',
       marathi: 'प्री-वेडिंग व कौटुंबिक सोहळे',
       description:
-        'Relaxed sessions at heritage wadas, gardens, or ancestral homes — plus warm coverage for engagements, naming ceremonies (Barse), and landmark anniversaries.',
+        'Relaxed sessions at heritage wadas, gardens, or ancestral homes, plus warm coverage for engagements, naming ceremonies (Barse), and landmark anniversaries.',
       deliverables: 'Location & styling guidance · 75+ edited frames · Save-the-date clip'
     },
     {
@@ -345,7 +345,7 @@ export const SERVICES = {
       title: 'Handcrafted Heirloom Albums',
       marathi: 'आठवणींचा ग्रंथ',
       description:
-        'Thick lay-flat cotton-rag wedding books bound in genuine leather or heritage linen with debossed gold foil — custom-designed in-house to last generations.',
+        'Thick lay-flat cotton-rag wedding books bound in genuine leather or heritage linen with debossed gold foil, custom-designed in-house to last generations.',
       deliverables: 'Bespoke layout proof · Archival matte pigment prints · Parents’ mini-copies'
     }
   ]
@@ -368,7 +368,7 @@ export const PROCESS = {
     {
       num: '03',
       title: 'Unobtrusive Coverage',
-      text: 'On the wedding days we blend in like family — directing group portraits warmly and quickly while letting real emotions unfold untouched.'
+      text: 'On the wedding days we blend in like family, directing group portraits warmly and quickly while letting real emotions unfold untouched.'
     },
     {
       num: '04',
@@ -385,7 +385,7 @@ export const TESTIMONIALS = {
   items: [
     {
       quote:
-        'Every time our parents open our wedding album, they point to moments they didn’t even realise were being photographed. Nothing felt staged — both the photos and the 4-minute film feel completely like us.',
+        'Every time our parents open our wedding album, they point to moments they didn’t even realise were being photographed. Nothing felt staged; both the photos and the 4-minute film feel completely like us.',
       author: 'Sneha & Rohan Deshmukh',
       context: 'Maharashtrian Wedding · Pune',
       avatar: '/assets/portfolio/avatar-sneha-rohan.webp',
@@ -427,11 +427,11 @@ export const FAQ = {
     },
     {
       q: 'Do we need to hire separate teams for traditional rituals and candid photography?',
-      a: 'No — our team handles both seamlessly under one roof. Our candid photographers focus on unscripted emotion while dedicated traditional photographers & videographers ensure every ritual, stage greeting, and family group portrait is documented thoroughly for elders.'
+      a: 'No, our team handles both seamlessly under one roof. Our candid photographers focus on unscripted emotion while dedicated traditional photographers & videographers ensure every ritual, stage greeting, and family group portrait is documented thoroughly for elders.'
     },
     {
       q: 'Do you travel outside Pune to Mumbai, Nashik, Kolhapur, Konkan, or destination venues?',
-      a: 'Yes, over half of our weddings take place outside Pune — across Mumbai, Mulshi, Nashik, Satara, Kolhapur, Goa, Udaipur, and ancestral hometowns.'
+      a: 'Yes, over half of our weddings take place outside Pune, across Mumbai, Mulshi, Nashik, Satara, Kolhapur, Goa, Udaipur, and ancestral hometowns.'
     },
     {
       q: 'Can we choose which photographs go into our printed wedding album?',
