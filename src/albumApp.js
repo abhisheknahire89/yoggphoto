@@ -167,20 +167,20 @@ export async function mountAlbum({ liteMode = false, siteOpenedAt = 0 } = {}) {
   pageBounceLight.position.set(0.4, 1.35, 2.5);
   scene.add(pageBounceLight);
 
-  // 3. Load Poly Haven CC0 Interior HDRI & Build 3D Album in parallel
+  // 3. Load Poly Haven CC0 Interior HDRI (desktop) & Build 3D Album in parallel
   let book;
-  let envRT;
+  let envRT = null;
   try {
     [envRT, book] = await Promise.all([
-      loadHdriEnvironment(renderer),
+      isMobile || liteMode ? Promise.resolve(null) : loadHdriEnvironment(renderer),
       createBook(scene, renderer, isMobile, liteMode)
     ]);
-    scene.environment = envRT.texture;
-    scene.environmentIntensity = isMobile ? 0.85 : 1.05;
-    // Align the warm windows & standing lamp of wooden_lounge_1k.hdr so the metallic gold foil
-    // catches natural directional warm specular highlights across the cover title (zero bloom!)
-    if (scene.environmentRotation) {
-      scene.environmentRotation.set(0.28, 1.15, 0);
+    if (envRT?.texture) {
+      scene.environment = envRT.texture;
+      scene.environmentIntensity = 1.05;
+      if (scene.environmentRotation) {
+        scene.environmentRotation.set(0.28, 1.15, 0);
+      }
     }
   } catch (err) {
     $('failure').hidden = false;
@@ -268,15 +268,15 @@ export async function mountAlbum({ liteMode = false, siteOpenedAt = 0 } = {}) {
     const tanHalfH = tanHalfV * aspect;
 
     if (view === 'closed') {
-      const targetFill = aspect < 0.85 ? 0.64 : 0.50;
+      const targetFill = aspect < 0.85 ? 0.78 : 0.50;
       const reqDist = Math.max(6.2, (4.18 / (2 * tanHalfH)) / targetFill);
-      const shiftRight = aspect < 0.85 ? 1.86 : 1.14;
+      const shiftRight = aspect < 0.85 ? 0.12 : 1.14;
       return {
         x: shiftRight + reqDist * 0.14,
         y: reqDist * 0.43,
         z: reqDist * 0.84,
         tx: shiftRight,
-        ty: 0.22,
+        ty: aspect < 0.85 ? 0.35 : 0.22,
         tz: 0.04
       };
     }
