@@ -1992,7 +1992,9 @@ button:disabled {
 
 @media (max-width: 760px) {
   .hero-poster {
-    object-position: 60% center;
+    object-fit: contain;
+    object-position: center 62%;
+    background: #22160e;
   }
 
   .vignette {
