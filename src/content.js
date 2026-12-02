@@ -64,7 +64,7 @@ export const ABOUT = {
   founder: {
     name: 'Yogesh (“Yog”)',
     role: 'Founder & Lead Documentary Photographer',
-    photo: '/assets/portfolio/founder-yog.webp',
+    photo: '/assets/portfolio/founder-yog.webp?v=2',
     alt: 'Portrait of Yog, founder and lead wedding photographer at Yog Photography, holding his camera in a sunlit Pune wada courtyard',
     quote:
       '“When we step into your home on a wedding morning, we aren’t looking for a stage. We’re watching how your grandfather adjusts his pheta, and how your mother holds back happy tears behind the Antarpat.”',
